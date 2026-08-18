@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM Motor - Taller Mecánico en Granada</title>
+<meta name="description" content="JM Motor, taller mecánico de confianza en Granada. Mecánica general, cambio de aceite, neumáticos, baterías, turbos e inyección y pre-ITV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121316;
+    --panel: #1b1d22;
+    --panel-2: #202329;
+    --line: #2c2f36;
+    --text: #f2f1ec;
+    --muted: #9a9d a3;
+    --muted2: #9a9ca4;
+    --orange: #ff5722;
+    --red: #d81f11;
+    --orange-dim: #ff572233;
+    --safety: #f5c400;
+    --radius: 2px;
+    --display: 'Oswald', 'Arial Narrow', sans-serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ position:relative; }
+
+  .wrap{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  h1,h2,h3{ font-family:var(--display); text-transform:uppercase; letter-spacing:0.02em; line-height:1.08; }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--orange);
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:2px;
+    background:var(--orange);
+    display:inline-block;
+  }
+
+  /* HAZARD STRIPE DIVIDER — signature element */
+  .hazard{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--safety) 0 18px,
+      #16171a 18px 36px
+    );
+  }
+  .hazard.thin{ height:6px; }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(18,19,22,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .brand .b1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.03em;
+  }
+  .brand .b1 span{ color:var(--orange); }
+  .brand .b2{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.15em;
+    color:var(--muted2);
+    text-transform:uppercase;
+    margin-top:3px;
+  }
+
+  .burger{
+    width:30px; height:22px;
+    position:relative;
+    cursor:pointer;
+    z-index:200;
+  }
+  .burger span{
+    position:absolute;
+    left:0; right:0;
+    height:2px;
+    background:var(--text);
+    transition:all .25s ease;
+  }
+  .burger span:nth-child(1){ top:0; }
+  .burger span:nth-child(2){ top:10px; }
+  .burger span:nth-child(3){ top:20px; }
+
+  #nav-toggle{ display:none; }
+
+  .nav-menu{
+    position:fixed;
+    inset:0 0 0 auto;
+    top:0;
+    height:100vh;
+    width:78%;
+    max-width:320px;
+    background:var(--panel);
+    border-left:1px solid var(--line);
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:2px;
+    padding:20px 32px;
+    z-index:150;
+  }
+  .nav-menu a{
+    font-family:var(--display);
+    text-transform:uppercase;
+    font-size:20px;
+    letter-spacing:0.03em;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    color:var(--text);
+  }
+  .nav-menu .nav-cta{
+    margin-top:20px;
+    color:var(--orange);
+  }
+
+  #nav-toggle:checked ~ .nav-menu{ transform:translateX(0); }
+  #nav-toggle:checked ~ .burger span:nth-child(1){ transform:translateY(10px) rotate(45deg); }
+  #nav-toggle:checked ~ .burger span:nth-child(2){ opacity:0; }
+  #nav-toggle:checked ~ .burger span:nth-child(3){ transform:translateY(-10px) rotate(-45deg); }
+
+  .overlay{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.5);
+    z-index:140;
+  }
+  #nav-toggle:checked ~ .overlay{ display:block; }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:56px 0 44px;
+    background:
+      radial-gradient(circle at 85% 0%, var(--orange-dim), transparent 55%),
+      repeating-linear-gradient(0deg, #191b1f 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, #191b1f 0 1px, transparent 1px 34px),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{
+    font-size:38px;
+    margin:16px 0 14px;
+  }
+  .hero h1 .accent{ color:var(--orange); }
+  .hero p.lead{
+    color:var(--muted2);
+    font-size:16px;
+    max-width:46ch;
+    margin-bottom:28px;
+  }
+  .cta-row{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--display);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    font-size:15px;
+    padding:16px 22px;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .btn:active{ transform:scale(0.98); }
+  .btn-primary{
+    background:linear-gradient(90deg, var(--orange), var(--red));
+    color:#0f0f10;
+    font-weight:700;
+  }
+  .btn-primary:hover{ filter:brightness(1.08); }
+  .btn-outline{
+    border-color:var(--line);
+    color:var(--text);
+    background:var(--panel);
+  }
+  .btn-outline:hover{ border-color:var(--orange); }
+  .btn svg{ width:18px; height:18px; flex-shrink:0; }
+
+  /* ===== TRUST BAR ===== */
+  .trust{
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    padding:26px 0;
+  }
+  .trust .wrap{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .rating{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .rating .stars{
+    color:var(--safety);
+    font-size:20px;
+    letter-spacing:2px;
+  }
+  .rating .score{
+    font-family:var(--display);
+    font-size:22px;
+    font-weight:700;
+  }
+  .rating .count{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted2);
+    display:block;
+  }
+  .value-msg{
+    font-family:var(--display);
+    text-transform:uppercase;
+    font-size:16px;
+    letter-spacing:0.02em;
+    color:var(--text);
+    border-left:3px solid var(--orange);
+    padding-left:14px;
+  }
+
+  /* ===== SERVICIOS ===== */
+  .services{
+    padding:52px 0 40px;
+  }
+  .services h2{
+    font-size:30px;
+    margin:10px 0 8px;
+  }
+  .services > .wrap > p{
+    color:var(--muted2);
+    max-width:50ch;
+    margin-bottom:30px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    position:relative;
+  }
+  .card .img{
+    height:170px;
+    width:100%;
+    object-fit:cover;
+    filter:grayscale(35%) contrast(1.05);
+  }
+  .card .tag{
+    position:absolute;
+    top:12px; left:12px;
+    background:var(--orange);
+    color:#0f0f10;
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    padding:4px 8px;
+    border-radius:var(--radius);
+  }
+  .card .body{
+    padding:18px;
+  }
+  .card h3{
+    font-size:18px;
+    margin-bottom:8px;
+  }
+  .card p{
+    color:var(--muted2);
+    font-size:14px;
+  }
+
+  /* ===== UBICACION ===== */
+  .location{
+    background:var(--panel-2);
+    padding:52px 0 60px;
+    border-top:1px solid var(--line);
+  }
+  .location h2{
+    font-size:30px;
+    margin:10px 0 26px;
+  }
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-bottom:26px;
+  }
+  .info-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .info-card .icon{
+    width:38px; height:38px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--orange-dim);
+    border-radius:var(--radius);
+    color:var(--orange);
+  }
+  .info-card .icon svg{ width:20px; height:20px; }
+  .info-card h4{
+    font-family:var(--display);
+    text-transform:uppercase;
+    font-size:14px;
+    letter-spacing:0.04em;
+    margin-bottom:4px;
+    color:var(--muted2);
+  }
+  .info-card p{
+    font-size:15px;
+    color:var(--text);
+  }
+  .info-card .status{
+    display:inline-block;
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--safety);
+    letter-spacing:0.04em;
+  }
+
+  .map-cta{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--bg);
+    padding:30px 0;
+    text-align:center;
+  }
+  footer p{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted2);
+    letter-spacing:0.04em;
+  }
+  footer .foot-brand{
+    font-family:var(--display);
+    font-size:18px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  footer .foot-brand span{ color:var(--orange); }
+
+  /* ===== WHATSAPP FLOTANTE ===== */
+  .wa-float{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    z-index:300;
+    animation:pulse 2.4s infinite;
+  }
+  .wa-float svg{ width:30px; height:30px; fill:#0f0f10; }
+  @keyframes pulse{
+    0%{ box-shadow:0 6px 18px rgba(0,0,0,0.45), 0 0 0 0 rgba(37,211,102,0.55); }
+    70%{ box-shadow:0 6px 18px rgba(0,0,0,0.45), 0 0 0 14px rgba(37,211,102,0); }
+    100%{ box-shadow:0 6px 18px rgba(0,0,0,0.45), 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  a:focus-visible, button:focus-visible, .burger:focus-visible{
+    outline:2px solid var(--orange);
+    outline-offset:3px;
+  }
+
+  /* ===== DESKTOP / TABLET ===== */
+  @media (min-width:640px){
+    .grid{ grid-template-columns:1fr 1fr; }
+    .info-grid{ grid-template-columns:1fr 1fr; }
+    .cta-row{ flex-direction:row; }
+    .btn{ flex:1; }
+    .hero h1{ font-size:46px; }
+  }
+
+  @media (min-width:860px){
+    .burger, #nav-toggle{ display:none; }
+    .nav-menu{
+      position:static;
+      transform:none;
+      width:auto;
+      height:auto;
+      flex-direction:row;
+      align-items:center;
+      background:transparent;
+      border:none;
+      padding:0;
+      gap:30px;
+    }
+    .nav-menu a{
+      font-size:14px;
+      padding:0;
+      border:none;
+    }
+    .nav-menu .nav-cta{
+      background:var(--orange);
+      color:#0f0f10;
+      padding:10px 18px;
+      border-radius:var(--radius);
+      font-weight:700;
+    }
+    .overlay{ display:none !important; }
+
+    .hero .wrap{ max-width:720px; }
+    .hero h1{ font-size:56px; }
+    .hero p.lead{ font-size:18px; }
+
+    .trust .wrap{ flex-direction:row; justify-content:space-between; align-items:center; }
+
+    .grid{ grid-template-columns:repeat(3,1fr); }
+    .info-grid{ grid-template-columns:repeat(2,1fr); }
+    .map-cta{ flex-direction:row; }
+    .map-cta .btn{ flex:0 0 auto; padding-left:32px; padding-right:32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">
+      <span class="b1">JM <span>MOTOR</span></span>
+      <span class="b2">Taller Mecánico · Granada</span>
+    </div>
+
+    <input type="checkbox" id="nav-toggle" aria-hidden="true">
+    <label class="burger" for="nav-toggle" role="button" aria-label="Abrir menú" tabindex="0">
+      <span></span><span></span><span></span>
+    </label>
+
+    <div class="nav-menu">
+      <a href="#servicios">Servicios</a>
+      <a href="#confianza">Opiniones</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a class="nav-cta" href="https://wa.me/34664305028" target="_blank" rel="noopener">Pedir Cita</a>
+    </div>
+    <label class="overlay" for="nav-toggle"></label>
+  </nav>
+</header>
+
+<div class="hazard"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Granada · Ronda</span>
+    <h1>Tu taller mecánico de <span class="accent">confianza</span> en Granada</h1>
+    <p class="lead">Mecánica general, diagnosis y mantenimiento integral para tu vehículo. Trabajo serio, precios claros y tu coche listo cuando toca.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://wa.me/34664305028" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5c1.5.8 3.3 1.3 5.2 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.5 13.5 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+        Pedir Cita por WhatsApp
+      </a>
+      <a class="btn btn-outline" href="tel:664305028">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+        Llamar al Taller
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="hazard thin"></div>
+
+<!-- CONFIANZA -->
+<section class="trust" id="confianza">
+  <div class="wrap">
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <div>
+        <span class="score">5.0 en Google Reviews</span>
+        <span class="count">41 opiniones de clientes satisfechos</span>
+      </div>
+    </div>
+    <p class="value-msg">Transparencia, rapidez y máxima calidad en cada reparación.</p>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <span class="eyebrow">Qué hacemos</span>
+    <h2>Servicios destacados</h2>
+    <p>Del mantenimiento básico a la diagnosis avanzada: nos ocupamos de tu vehículo con equipo profesional y mano de obra experta.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div style="position:relative">
+          <img class="img" src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80" alt="Motor de coche en revisión">
+          <span class="tag">Mantenimiento</span>
+        </div>
+        <div class="body">
+          <h3>Mecánica General</h3>
+          <p>Revisión y mantenimiento integral de motor, frenos, suspensión y correas para que tu coche funcione como el primer día.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="position:relative">
+          <img class="img" src="https://images.unsplash.com/photo-1632823469850-1b7b1e8b7276?auto=format&fit=crop&w=800&q=80" alt="Cambio de aceite en taller">
+          <span class="tag">Aceite</span>
+        </div>
+        <div class="body">
+          <h3>Cambio de Aceite y Filtros</h3>
+          <p>Sustitución de aceite y filtros con los productos recomendados por el fabricante de tu vehículo.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="position:relative">
+          <img class="img" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80" alt="Neumático y alineación en taller">
+          <span class="tag">Neumáticos</span>
+        </div>
+        <div class="body">
+          <h3>Neumáticos y Alineación</h3>
+          <p>Montaje, equilibrado y alineación de dirección para más seguridad y mejor comportamiento en carretera.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="position:relative">
+          <img class="img" src="https://images.unsplash.com/photo-1620293023555-27a1298e831f?auto=format&fit=crop&w=800&q=80" alt="Batería y sistema eléctrico de coche">
+          <span class="tag">Eléctrico</span>
+        </div>
+        <div class="body">
+          <h3>Baterías y Sistema Eléctrico</h3>
+          <p>Diagnosis y reparación de averías eléctricas, carga de batería y sustitución cuando sea necesario.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="position:relative">
+          <img class="img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Turbo e inyección de motor">
+          <span class="tag">Motor</span>
+        </div>
+        <div class="body">
+          <h3>Turbos e Inyección</h3>
+          <p>Diagnosis y reparación de sistemas de turbo e inyección electrónica con equipo especializado.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="position:relative">
+          <img class="img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Inspección de vehículo pre-ITV">
+          <span class="tag">Pre-ITV</span>
+        </div>
+        <div class="body">
+          <h3>Revisión Pre-ITV</h3>
+          <p>Inspección completa antes de pasar la ITV para que vayas con la garantía de que todo está en regla.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- UBICACION -->
+<section class="location" id="ubicacion">
+  <div class="wrap">
+    <span class="eyebrow">Visítanos</span>
+    <h2>Ubicación, horario y contacto</h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.1 7-12a7 7 0 1 0-14 0c0 4.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </span>
+        <div>
+          <h4>Dirección</h4>
+          <p>Cam. de Purchil, 1, Ronda, 18004 Granada</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        </span>
+        <div>
+          <h4>Teléfono</h4>
+          <p>664 30 50 28</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </span>
+        <div>
+          <h4>Horario</h4>
+          <p>Lunes a Viernes</p>
+          <span class="status">● Cierre a las 15:00</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </span>
+        <div>
+          <h4>Zona</h4>
+          <p>Ronda, Granada capital</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-cta">
+      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Cam.+de+Purchil%2C+1%2C+Ronda%2C+18004+Granada" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.6 7 11.5 7.3 11.7.4.4 1 .4 1.4 0C13 21.5 20 15.6 20 10c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+        Cómo Llegar
+      </a>
+      <a class="btn btn-outline" href="https://wa.me/34664305028" target="_blank" rel="noopener">Pedir Cita por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">JM <span>MOTOR</span></div>
+    <p>Taller Mecánico · Cam. de Purchil, 1, Ronda, 18004 Granada · 664 30 50 28</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/34664305028" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5c1.5.8 3.3 1.3 5.2 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.5 13.5 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+</a>
+
+</body>
+</html>
